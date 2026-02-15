@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teka-Teki Lebaran</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #1e7d32, #43a047);
+    text-align: center;
+    color: white;
+}
+
+.container {
+    background: white;
+    color: black;
+    width: 80%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #2e7d32;
+}
+
+.question {
+    margin: 15px 0;
+    text-align: left;
+}
+
+button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1> Teka-Teki kiki Lebaran </h1>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. Apa ibu kota Indonesia?</p>
+            <input type="radio" name="q1" value="0"> Surabaya<br>
+            <input type="radio" name="q1" value="2000"> Sukabumi<br>
+            <input type="radio" name="q1" value="0"> Jakarta<br>
+            <input type="radio" name="q1" value="0"> Cianjur<br>
+            <input type="radio" name="q1" value="0"> Bekasi<br>
+        </div>
+
+        <div class="question">
+            <p>2. Tradisi meminta maaf saat Lebaran disebut?</p>
+            <input type="radio" name="q2" value="1"> Halal Bihalal<br>
+            <input type="radio" name="q2" value="0"> Takbiran<br>
+            <input type="radio" name="q2" value="0"> Mudik<br>
+        </div>
+
+        <div class="question">
+            <p>3. Makanan khas Lebaran di Indonesia?</p>
+            <input type="radio" name="q3" value="0"> Pizza<br>
+            <input type="radio" name="q3" value="1"> Ketupat<br>
+            <input type="radio" name="q3" value="0"> Sushi<br>
+        </div>
+
+        <div class="question">
+            <p>4. Kegiatan pulang kampung saat Lebaran disebut?</p>
+            <input type="radio" name="q4" value="0"> Piknik<br>
+            <input type="radio" name="q4" value="1"> Mudik<br>
+            <input type="radio" name="q4" value="0"> Liburan<br>
+        </div>
+
+        <div class="question">
+            <p>5. Malam sebelum Lebaran biasanya diisi dengan?</p>
+            <input type="radio" name="q5" value="1"> Takbiran<br>
+            <input type="radio" name="q5" value="0"> Konser<br>
+            <input type="radio" name="q5" value="0"> Festival Film<br>
+        </div>
+
+        <br>
+        <button type="button" onclick="hitungSkor()">Lihat Skor</button>
+
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function hitungSkor() {
+    let skor = 0;
+    let form = document.getElementById("quizForm");
+
+    for (let i = 1; i <= 5; i++) {
+        let jawaban = form["q" + i];
+        for (let j = 0; j < jawaban.length; j++) {
+            if (jawaban[j].checked) {
+                skor += parseInt(jawaban[j].value);
+            }
+        }
+    }
+
+    let hasil = document.getElementById("result");
+
+    if (skor == 5) {
+        hasil.innerHTML = "🎉 Skor Anda: " + skor + "/5 - MasyaAllah, Hebat!";
+    } else if (skor >= 3) {
+        hasil.innerHTML = "😊 Skor Anda: " + skor + "/5 - Lumayan!";
+    } else {
+        hasil.innerHTML = "😅 Skor Anda: " + skor + "/5 - Coba lagi ya!";
+    }
+}
+</script>
+
+</body>
+</html>
